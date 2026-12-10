@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a1010">
+  <meta name="description" content="Aeris is a live weather dashboard with a 3D weather scene, local forecasts, and interactive precipitation radar.">
+  <title>Aeris — Live Weather Dashboard</title>
+  <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+  <link rel="preload" href="/assets/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/scene-cloud.webp" as="image">
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#overview">Skip to weather</a>
+  <header class="site-header">
+    <div class="header-inner shell">
+      <a class="brand" href="#overview" aria-label="Aeris home"><img src="/assets/mark.svg" alt="" width="36" height="36"><span>aeris<span class="brand-dot">.</span></span></a>
+      <nav class="nav" aria-label="Dashboard sections">
+        <a class="active" aria-current="location" href="#overview"><svg><use href="/assets/icons.svg#overview"/></svg>Overview</a>
+        <a href="#forecast"><svg><use href="/assets/icons.svg#calendar"/></svg>Forecast</a>
+        <a href="#radar"><svg><use href="/assets/icons.svg#radar"/></svg>Radar</a>
+      </nav>
+      <div class="header-actions">
+        <form class="search" id="search-form" role="search" autocomplete="off">
+          <svg class="search-icon"><use href="/assets/icons.svg#search"/></svg>
+          <input type="search" id="city-search" placeholder="Search city…" aria-label="Search for a city" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="search-results" maxlength="80">
+          <kbd aria-hidden="true">/</kbd>
+          <div class="search-results" id="search-panel" hidden><div id="search-status" role="status"></div><div id="search-results" role="listbox" aria-label="Matching cities"></div></div>
+        </form>
+        <div class="segments units" role="group" aria-label="Temperature units">
+          <button type="button" data-unit="C" aria-pressed="true">°C</button><button type="button" data-unit="F" aria-pressed="false">°F</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="shell" id="overview">
+    <section class="intro" aria-labelledby="page-title">
+      <div>
+        <div class="eyebrow"><span class="status-dot"></span> YOUR WEATHER DASHBOARD</div>
+        <h1 id="page-title">Weather overview<span>.</span></h1>
+        <p>Real-time conditions and forecasts, at a glance.</p>
+      </div>
+      <div class="intro-actions">
+        <div class="date-pill"><svg><use href="/assets/icons.svg#calendar"/></svg><span id="date-label">Local date</span></div>
+        <button class="icon-button locate" id="locate" type="button" title="Use my location" aria-label="Use my location"><svg><use href="/assets/icons.svg#locate"/></svg></button>
+      </div>
+    </section>
+    <div id="notice" class="notice" role="status" hidden><span id="notice-text"></span><button type="button" id="notice-retry" hidden>Try again</button><button class="icon-button" id="notice-dismiss" type="button" aria-label="Dismiss message"><svg><use href="/assets/icons.svg#close"/></svg></button></div>
+
+    <div class="dashboard">
+      <section class="card hero" id="current" aria-labelledby="city-name" aria-busy="true">
+        <div class="scene-frame" aria-hidden="true"><div id="scene" class="scene" data-scene="cloud"></div></div>
+        <div class="hero-shade" aria-hidden="true"></div>
+        <div class="hero-content">
+          <div class="hero-label"><span class="status-dot"></span><span id="current-label">CURRENT WEATHER</span></div>
+          <div class="hero-location"><svg><use href="/assets/icons.svg#pin"/></svg><h2 id="city-name">San Francisco, US</h2></div>
+          <div class="temperature"><span id="current-temp">—</span><span class="degree" id="current-degree">°C</span></div>
+          <p class="condition" id="current-condition">Getting current conditions…</p>
+          <div class="hero-bottom">
+            <span><svg><use href="/assets/icons.svg#thermometer"/></svg> Feels like <strong id="feels-like">—</strong></span>
+            <span><svg><use href="/assets/icons.svg#arrow-up"/></svg><strong id="high-temp">—</strong><svg class="low-arrow"><use href="/assets/icons.svg#arrow-down"/></svg><strong id="low-temp">—</strong></span>
+          </div>
+        </div>
+        <div class="scene-meta" aria-hidden="true"><span class="scene-cross">+</span><span id="coordinates">37.77° N &nbsp; 122.42° W</span></div>
+        <div class="scene-tag"><svg><use href="/assets/icons.svg#cube"/></svg> 3D WEATHER SCENE</div>
+      </section>
+
+      <section class="card details" aria-labelledby="details-title">
+        <div class="card-heading">
+          <div class="section-icon"><svg><use href="/assets/icons.svg#activity"/></svg></div>
+          <div><h2 id="details-title">Weather details</h2><p>Current atmospheric conditions</p></div>
+        </div>
+        <div class="metrics">
+          <article class="metric"><div class="metric-label"><svg><use href="/assets/icons.svg#wind"/></svg> Wind</div><div class="metric-reading"><span id="wind">—</span><small id="wind-unit">km/h</small></div><p id="wind-description">—</p></article>
+          <article class="metric"><div class="metric-label"><svg><use href="/assets/icons.svg#drop"/></svg> Humidity</div><div class="metric-reading"><span id="humidity">—</span><small>%</small></div><p id="humidity-description">—</p></article>
+          <article class="metric"><div class="metric-label"><svg><use href="/assets/icons.svg#eye"/></svg> Visibility</div><div class="metric-reading"><span id="visibility">—</span><small id="visibility-unit">km</small></div><p id="visibility-description">—</p></article>
+          <article class="metric"><div class="metric-label"><svg><use href="/assets/icons.svg#gauge"/></svg> Pressure</div><div class="metric-reading"><span id="pressure">—</span><small>hPa</small></div><p id="pressure-description">—</p></article>
+        </div>
+      </section>
+
+      <section class="card hourly" aria-labelledby="hourly-title">
+        <div class="panel-heading">
+          <div class="card-heading"><div class="section-icon"><svg><use href="/assets/icons.svg#clock"/></svg></div><div><h2 id="hourly-title">Hourly forecast</h2><p>Weather over the next 24 hours</p></div></div>
+          <div class="segments chart-switch" role="group" aria-label="Hourly chart measure"><button type="button" data-chart="temperature" aria-pressed="true">Temperature</button><button type="button" data-chart="rain" aria-pressed="false">Rain</button></div>
+        </div>
+        <div id="chart-scroll" class="chart-scroll" tabindex="0" aria-label="Hourly forecast chart"><div class="chart" id="chart"><p class="placeholder">Loading the hourly forecast…</p></div></div>
+        <div class="chart-bottom"><span><i></i><span id="chart-caption">Temperature</span></span><div class="chart-arrows"><button class="icon-button" id="hours-prev" type="button" aria-label="Show earlier hours" disabled><svg><use href="/assets/icons.svg#chevron-left"/></svg></button><button class="icon-button" id="hours-next" type="button" aria-label="Show later hours" disabled><svg><use href="/assets/icons.svg#chevron-right"/></svg></button></div></div>
+      </section>
+
+      <section class="card radar" id="radar" aria-labelledby="radar-title">
+        <div class="panel-heading">
+          <div class="card-heading"><div class="section-icon"><svg><use href="/assets/icons.svg#radar"/></svg></div><div><h2 id="radar-title">Weather radar</h2><p>Live precipitation map</p></div></div>
+          <span class="live" id="radar-badge"><span class="status-dot"></span><span>RADAR</span></span>
+        </div>
+        <div class="radar-map" id="radar-map" tabindex="0" aria-label="Weather radar map. Use arrow keys to pan and plus or minus to zoom.">
+          <div class="map-layer" id="base-layer" aria-hidden="true"></div><div class="map-layer" id="precip-layer" aria-hidden="true"></div><div class="map-grid" aria-hidden="true"></div>
+          <div class="map-pin" id="map-pin" aria-hidden="true"><i></i><span id="map-label">San Francisco</span></div>
+          <div class="map-tools"><button class="icon-button" type="button" id="map-in" aria-label="Zoom radar in"><svg><use href="/assets/icons.svg#plus"/></svg></button><button class="icon-button" type="button" id="map-out" aria-label="Zoom radar out"><svg><use href="/assets/icons.svg#minus"/></svg></button><button class="icon-button" type="button" id="map-reset" aria-label="Center radar on selected city" title="Center map"><svg><use href="/assets/icons.svg#locate"/></svg></button></div>
+          <div class="map-attribution"><a href="https://www.esri.com/en-us/legal/terms/data-attributions" target="_blank" rel="noopener" title="Esri, HERE, Garmin, and the GIS user community">Esri &amp; partners</a> · <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a> · <a href="https://www.rainviewer.com/" target="_blank" rel="noopener">RainViewer</a></div>
+        </div>
+        <div class="radar-bottom"><div class="radar-time"><button class="icon-button" type="button" id="radar-play" aria-label="Play radar history" aria-pressed="false" disabled><svg><use href="/assets/icons.svg#play"/></svg></button><span id="radar-status" role="status">Loading radar…</span></div><div class="legend" aria-label="Precipitation intensity, light to heavy"><span>Light</span><i></i><span>Heavy</span></div></div>
+      </section>
+
+      <section class="card weekly" id="forecast" aria-labelledby="weekly-title">
+        <div class="panel-heading"><div class="card-heading"><div class="section-icon"><svg><use href="/assets/icons.svg#calendar"/></svg></div><div><h2 id="weekly-title">7-day forecast</h2><p>A look at the week ahead</p></div></div><span class="week-range" id="week-range"></span></div>
+        <div id="weekly-list" class="weekly-list"><p class="placeholder">Loading the daily forecast…</p></div>
+      </section>
+    </div>
+    <footer class="footer"><span><img src="/assets/mark.svg" alt="" width="19" height="19"> Aeris Weather</span><span id="source-label">Weather data from Open-Meteo</span><button type="button" id="refresh-weather"><svg><use href="/assets/icons.svg#refresh"/></svg> Refresh weather</button></footer>
+  </main>
+</body>
+</html>
